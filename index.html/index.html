@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест-драйв ландшафта | Малина Гарден</title>
+    <style>
+        :root {
+            --viva-magenta: #BB2649;
+            --light-emerald: #226f54; /* Комфортный изумрудный оттенок для читаемости белого текста */
+            --white: #ffffff;
+            --transparent-plate: rgba(255, 255, 255, 0.07);
+            --border-plate: rgba(255, 255, 255, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--light-emerald);
+            /* Фон с белыми точками */
+            background-image: radial-gradient(var(--white) 1.2px, transparent 1.2px);
+            background-size: 30px 30px;
+            color: var(--white);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        .quiz-container {
+            background: var(--transparent-plate);
+            border: 1px solid var(--border-plate);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 40px 30px;
+            border-radius: 24px;
+            max-width: 550px;
+            width: 100%;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Шапка на одной строке */
+        .brand-header {
+            color: var(--viva-magenta);
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        /* Зеленый градиент */
+        .gradient-title {
+            background: linear-gradient(135deg, #a3f7bf 0%, #2af598 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .intro-text {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 15px;
+        }
+
+        /* Кнопки */
+        .btn-magenta {
+            background-color: var(--viva-magenta);
+            color: var(--white);
+            border: none;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-magenta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(187, 38, 73, 0.4);
+        }
+
+        /* Вопросы */
+        .question-title {
+            color: var(--viva-magenta);
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        /* Отдельные кнопки вариантов ответов */
+        .option-btn {
+            background: var(--transparent-plate);
+            border: 1px solid var(--border-plate);
+            color: var(--white);
+            padding: 16px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 15px;
+            width: 100%;
+            margin-bottom: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .option-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .option-btn.selected {
+            border-color: var(--viva-magenta);
+            background: rgba(187, 38, 73, 0.15);
+        }
+
+        /* Блок комментария */
+        .comment-container {
+            margin-top: 25px;
+            text-align: left;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .comment-author {
+            color: var(--viva-magenta);
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .comment-text {
+            color: var(--white);
+            font-size: 15px;
+            background: rgba(0, 0, 0, 0.15);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        /* Анимация загрузки */
+        .loader-box {
+            padding: 30px 0;
+        }
+
+        .spinner {
+            width: 70px;
+            height: 70px;
+            border: 6px solid rgba(255, 255, 255, 0.1);
+            border-top: 6px solid var(--viva-magenta);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        .percent-counter {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--white);
+        }
+
+        /* Результаты */
+        .result-header {
+            color: var(--viva-magenta);
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .result-text {
+            font-size: 16px;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .action-link {
+            text-decoration: none;
+            display: block;
+            width: 100%;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--viva-magenta);
+            color: var(--white);
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 12px;
+            text-transform: uppercase;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(187, 38, 73, 0.1);
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    
+    <div id="page-start">
+        <div class="brand-header">Малина Гарден – студия ландшафтного дизайна</div>
+        <div class="gradient-title">Готовы ли вы создать сад своими руками ?</div>
+        <div class="subtitle">Планируете благоустроить свой участок?</div>
+        <div class="intro-text">Кажется все просто: постелить рулонный газон, воткнуть туи вдоль забора, проложить дорожки…</div>
+        <div class="intro-text" style="font-weight: 600;">Но современный ландшафт - это скрытая инженерия.</div>
+        <div class="intro-text" style="margin-bottom: 30px;">Ответьте на 5 вопросов и вы узнаете готовы ли вы пройти этот путь самостоятельно или есть риск слить бюджет?</div>
+        <button class="btn-magenta" onclick="startQuiz()">НАЧАТЬ ТЕСТ-ДРАЙВ</button>
+    </div>
+
+    <div id="page-question" class="hidden">
+        <div class="question-title" id="q-number">Вопрос 1/5</div>
+        <div class="question-text" id="q-text">Текст вопроса</div>
+        
+        <div id="options-block">
+            </div>
+
+        <div id="comment-block" class="hidden" class="comment-container">
+            <div class="comment-author">НАДЕЖДА КОММЕНТИРУЕТ:</div>
+            <div class="comment-text" id="comment-text-content">Текст комментария</div>
+            <button class="btn-magenta" id="next-btn" onclick="nextQuestion()">СЛЕДУЮЩИЙ ВОПРОС</button>
+        </div>
+    </div>
+
+    <div id="page-calculating" class="hidden">
+        <div class="loader-box">
+            <div class="spinner"></div>
+            <div class="percent-counter" id="percent-val">0%</div>
+            <p style="margin-top: 15px; font-weight: 600;">Анализируем ваши ответы...</p>
+        </div>
+    </div>
+
+    <div id="page-result" class="hidden">
+        <div class="result-header">Ваш результат: <span id="final-percent">0%</span></div>
+        <div class="result-text">
+            <p style="margin-bottom: 15px; font-weight: 600;">Риск ошибок высок. Самостоятельный ландшафтный дизайн часто приводит к убыткам: растения не приживаются, пространство используется нерационально.</p>
+            <p>Хватит гадать и рисковать бюджетом! Спланируйте свой идеальный участок без лишних трат и ошибок - запишитесь на консультацию прямо сейчас.</p>
+        </div>
+        
+        <a href="https://t.me/Gorbunova_Nadezhda" target="_blank" class="action-link">
+            <button class="btn-magenta">Записаться на консультацию</button>
+        </a>
+        <a href="https://t.me/malina_ld" target="_blank" class="action-link">
+            <button class="btn-secondary">Подписаться на наш телеграм канала</button>
+        </a>
+    </div>
+
+</div>
+
+<script>
+    // Массив данных с точным сохранением предоставленного текста
+    const quizData = [
+        {
+            question: "Знаете ли вытип почвы, уровень грунтовых вод и как отвести воду после ливней?",
+            options: [
+                { text: "Да, есть геология и план водоотвода", weight: 10 },
+                { text: "Примерно понимаю, где лужи - прокопаю дренаж", weight: 50 },
+                { text: "Вода сама впитается, земля визуально ровная", weight: 90 }
+            ],
+            comment: "Ошибки водоотведения ведут к вымоканию газона и подтоплению фундамента. Стоимость исправления многократно превышает стоимость грамотного проектирования."
+        },
+        {
+            question: "Что важнее всего при проектировании автополива на участке?",
+            options: [
+                { text: "• О Купить мощный насос, чтобы напор был сильнее", weight: 80 },
+                { text: "+ О Разложить дождеватели красиво чтобы покрыли весь газон", weight: 70 },
+                { text: "+ О Правильный
